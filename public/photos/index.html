@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://www.elhawyai.com/photos/">
 <meta property="og:title" content="تنزيل الصور من الحاوي">
 <meta property="og:description" content="نزّل صور أي ألبوم أو بوست على فيسبوك بالترتيب.">
-<meta property="og:image" content="https://www.elhawyai.com/photos/assets/share.jpg">
+<meta property="og:image" content="https://www.elhawyai.com/photos/assets/share.jpg?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a81d2a'/%3E%3Cpath d='M9 13h14l-2 13H11z' fill='%2314224a'/%3E%3Cellipse cx='16' cy='13' rx='11' ry='3' fill='%23f2b233'/%3E%3C/svg%3E">
 <style>
@@ -564,7 +564,7 @@ $("big-save").onclick = () => saveOne(at);
 $("viewer").onkeydown = event => { if (event.key === "ArrowLeft") view(at + 1); if (event.key === "ArrowRight") view(at - 1); };
 
 /* ---------- the button and the link ---------- */
-fetch("button.js").then(r => r.ok ? r.text() : Promise.reject()).then(code => {
+fetch("button.js?v=1").then(r => r.ok ? r.text() : Promise.reject()).then(code => {
   $("drag").href = "javascript:" + encodeURIComponent(code);
 }).catch(() => { $("drag-note").textContent = "الزرار محملش. اعمل تحديث للصفحة."; });
 $("drag").onclick = event => { event.preventDefault(); $("drag-note").textContent = "متدوسش عليه هنا: اسحبه بالماوس وسيبه على شريط المفضلة فوق. لو الشريط مش ظاهر، دوس Ctrl + Shift + B."; };
