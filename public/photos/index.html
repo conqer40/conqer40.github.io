@@ -178,6 +178,22 @@
   #big { width: 100%; height: 100%; object-fit: contain; padding-inline: 16px; }
   #where { font: 400 26px/1 Rakkas, serif; }
 
+  #sections { border: 0; margin: 0 0 16px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  #sections legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #sections label { position: relative; display: grid; place-items: center; min-height: 48px; padding: 6px 18px; font-weight: 600; cursor: pointer;
+    color: var(--cream); border: 2px solid var(--cream); border-radius: 10px; transition: background .2s, color .2s; }
+  #sections input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  #sections label:hover { background: #ffffff1f; }
+  #sections label:has(:checked) { background: var(--cream); color: #8a1420; }
+  #sections label:has(:focus-visible) { outline: 3px solid var(--ochre); outline-offset: 3px; }
+  @media (max-width: 560px) { #sections { margin-top: 12px; } #sections label { flex: 1 1 auto; padding-inline: 10px; font-size: 15px; } }
+  #format { border: 0; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; } #format[hidden] { display: none; }
+  #format legend { float: inline-start; padding: 0; margin-inline-end: 4px; font-weight: 600; }
+  #format label { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; cursor: pointer; }
+  #format input { width: 20px; height: 20px; accent-color: var(--ochre); }
+  #form[hidden], .once[hidden], #desktop[hidden] { display: none; }
+  #desktop { margin-top: 18px; display: grid; gap: 12px; justify-items: start; }
+  #desktop .main { font-size: 19px; min-height: 58px; padding-inline: 28px; }
   #film { display: grid; gap: 18px; justify-items: center; } #film[hidden] { display: none; }
   #video { width: 100%; max-height: 66vh; background: #000; border: 7px solid var(--cream, #fbf0d9); border-radius: 10px; }
   #link-note a { color: inherit; }
@@ -210,20 +226,35 @@
   <div class="wrap show">
     <div>
       <h1>تنزيل الصور من الحاوي</h1>
-      <p class="say">صور الألبومات والبوستات من فيسبوك بالترتيب، والفيديوهات كمان. ولو عايز الصوت بس، حوّله MP3. كله أونلاين، من غير تنزيل برامج.</p>
-      <div class="once">
+      <fieldset id="sections">
+        <legend>عايز تنزّل إيه؟</legend>
+        <label><input type="radio" name="section" value="photos" checked>الصور</label>
+        <label><input type="radio" name="section" value="youtube">فيديو يوتيوب</label>
+        <label><input type="radio" name="section" value="facebook">فيديو فيسبوك</label>
+      </fieldset>
+      <p class="say" id="say"></p>
+      <div class="once" id="once">
         <a class="button main" id="drag" href="#help">الحاوي</a>
         <p id="drag-note">أول مرة بس: اسحب الزرار ده لشريط المفضلة فوق.</p>
       </div>
       <form class="ask" id="form">
         <div class="field">
-          <input type="text" id="url" inputmode="url" aria-label="رابط الألبوم أو البوست أو الفيديو" aria-describedby="link-note" autocomplete="off" required placeholder="https://www.facebook.com/...">
+          <input type="text" id="url" inputmode="url" aria-label="الرابط" aria-describedby="link-note" autocomplete="off" required placeholder="https://www.facebook.com/...">
           <button type="button" id="paste" hidden>الصق</button>
         </div>
         <button class="main" id="go">افتح الرابط</button>
       </form>
+      <fieldset id="format" hidden>
+        <legend>حوّله إلى</legend>
+        <label><input type="radio" name="format" value="mp4" checked>MP4 (فيديو)</label>
+        <label><input type="radio" name="format" value="mp3">MP3 (صوت بس)</label>
+      </fieldset>
+      <div id="desktop" hidden>
+        <a class="button main" href="el-hawy.zip?v=4" download="el-hawy.zip">نزّل نسخة الكمبيوتر</a>
+        <p class="small">Windows أو ماك. فك الضغط وشغّل start-windows.bat أو start-mac.command، واختار «فيديو يوتيوب». محتاجة Python، ولو مش عندك هتقولك تجيبه منين.</p>
+      </div>
       <p id="link-note" role="status"></p>
-      <p class="small">الصور بتيجي من متصفحك لمتصفحك. لا حسابك ولا صورك بيعدّوا على سيرفر.</p>
+      <p class="small" id="private">الصور والفيديوهات بتيجي من متصفحك لمتصفحك. لا حسابك ولا ملفاتك بيعدّوا على سيرفر.</p>
     </div>
 
     <div class="stage" id="stage">
@@ -270,8 +301,8 @@
     <div id="film" hidden>
       <video id="video" controls playsinline></video>
       <div class="actions">
-        <button type="button" id="save-video" class="main">نزّل الفيديو</button>
-        <button type="button" id="save-mp3">نزّل الصوت MP3</button>
+        <button type="button" id="save-video" class="main">نزّل MP4</button>
+        <button type="button" id="save-mp3">نزّل MP3</button>
       </div>
     </div>
     <ol id="grid"></ol>
@@ -289,7 +320,7 @@
       </li>
       <li>
         <svg class="star" viewBox="0 0 80 80" aria-hidden="true"><path d="M16 16H64V64H16Z" fill="#1b7a74"/><path d="M16 16H64V64H16Z" fill="#1b7a74" transform="rotate(45 40 40)"/><text x="40" y="53">2</text></svg>
-        <div><h3>افتح الألبوم أو البوست أو الفيديو</h3><p>حط الرابط فوق ودوس «افتح الرابط»، أو افتحه من فيسبوك عادي وإنت مسجّل دخولك. البوست أو الفيديو افتحه لوحده بالدوس على تاريخه.</p></div>
+        <div><h3>اختار القسم وافتح الرابط</h3><p>صور ولا فيديو فيسبوك؟ اختار من فوق، وحط الرابط ودوس «افتح الرابط»، أو افتحه من فيسبوك عادي وإنت مسجّل دخولك. البوست أو الفيديو افتحه لوحده بالدوس على تاريخه.</p></div>
       </li>
       <li>
         <svg class="star" viewBox="0 0 80 80" aria-hidden="true"><path d="M16 16H64V64H16Z" fill="#14224a"/><path d="M16 16H64V64H16Z" fill="#14224a" transform="rotate(45 40 40)"/><text x="40" y="53">3</text></svg>
@@ -297,14 +328,14 @@
       </li>
       <li>
         <svg class="star" viewBox="0 0 80 80" aria-hidden="true"><path d="M16 16H64V64H16Z" fill="#a81d2a"/><path d="M16 16H64V64H16Z" fill="#a81d2a" transform="rotate(45 40 40)"/><text x="40" y="53">4</text></svg>
-        <div><h3>استلم الملفات</h3><ul><li>الصور: أول ما تخلص بتنزل لوحدها بالترتيب في ملف ZIP. ولو عايز صورة لوحدها، زرارها تحتها.</li><li>الفيديو: زي ما هو، أو الصوت بس MP3.</li></ul></div>
+        <div><h3>استلم الملفات</h3><ul><li>الصور: أول ما تخلص بتنزل لوحدها بالترتيب في ملف ZIP. ولو عايز صورة لوحدها، زرارها تحتها.</li><li>الفيديو: بينزل لوحده MP4 أو MP3 زي ما اخترت، والتاني تاخده من زراره.</li></ul></div>
       </li>
     </ol>
     <div class="asks">
       <details><summary>ليه محتاجة زرار في المتصفح؟</summary><p>فيسبوك بيدّي أي موقع من برّه أول 8 صور بس، والباقي لازم تسجيل دخول. الزرار بيشتغل جوه متصفحك وإنت مسجّل، فبيشوف الألبوم كامل من غير ما تدّي حسابك لحد.</p></details>
       <details><summary>الزرار بيقرا إيه من حسابي؟</summary><p>صور أو فيديو الصفحة اللي إنت فاتحها وقت ما تدوس عليه، وبيبعتها للصفحة دي في متصفحك بس. مبيشتغلش غير لما تدوس.</p></details>
-      <details><summary>ويوتيوب؟</summary><p>يوتيوب مش بيسمح لأي موقع ياخد الفيديو من المتصفح. فيديوهاته، والـMP3 منها، بتنزل من <a href="el-hawy.zip?v=3" download="el-hawy.zip">نسخة الكمبيوتر</a>. نزّل فيديوهاتك، أو اللي صاحبها سامح بتنزيلها.</p></details>
-      <details><summary>ينفع من الفون؟</summary><p>الزرار ده لمتصفح الكمبيوتر. للفون فيه <a href="el-hawy.zip?v=3" download="el-hawy.zip">نسخة بتنزل على الكمبيوتر</a> وبتفتحها على الفون بكود QR.</p></details>
+      <details><summary>ويوتيوب؟</summary><p>يوتيوب مش بيسمح لأي موقع ياخد الفيديو من المتصفح. فيديوهاته، والـMP3 منها، بتنزل من <a href="el-hawy.zip?v=4" download="el-hawy.zip">نسخة الكمبيوتر</a>. نزّل فيديوهاتك، أو اللي صاحبها سامح بتنزيلها.</p></details>
+      <details><summary>ينفع من الفون؟</summary><p>الزرار ده لمتصفح الكمبيوتر. للفون فيه <a href="el-hawy.zip?v=4" download="el-hawy.zip">نسخة بتنزل على الكمبيوتر</a> وبتفتحها على الفون بكود QR.</p></details>
       <details><summary>وقفت في النص، أعمل إيه؟</summary><p>ارجع لصفحة الألبوم ودوس «الحاوي» تاني. لو فيسبوك قال إنك محظور مؤقتًا، استنى كام ساعة وابدأ بألبوم صغير.</p></details>
       <details><summary>أنزّل صور أي حد؟</summary><p>نزّل صورك، أو صور صاحبها موافق. الصور ملك أصحابها حتى لو الألبوم عام.</p></details>
     </div>
@@ -471,7 +502,7 @@ function addPhoto({ blob, url, name, n }) {
 /* ---------- the Facebook tab ---------- */
 let facebook = null, origin = "", pending = 0, isFilm = false;
 const isMedia = url => /^https:\/\/[\w.-]+\.fbcdn\.net\//.test(url);
-const LABELS = { "save-video": "نزّل الفيديو", "save-mp3": "نزّل الصوت MP3" };
+const LABELS = { "save-video": "نزّل MP4", "save-mp3": "نزّل MP3" };
 const ask = what => { pending = Date.now(); facebook.postMessage({ hawy: what }, origin || "*"); };
 addEventListener("message", async event => {
   if (!facebook || event.source !== facebook || !/^https:\/\/(www|web)\.facebook\.com$/.test(event.origin)) return;
@@ -500,7 +531,9 @@ addEventListener("message", async event => {
     $("video").src = film.url; $("film").hidden = false; $("save-mp3").hidden = !blob;
     for (const id of ["save-video", "save-mp3"]) $(id).textContent = LABELS[id];
     finish("");
-    if (!blob) put("saving", "فيسبوك مسمحش أسلّمك الملف جاهز. «نزّل الفيديو» هيفتحه في صفحة، ومنها كليك يمين وحفظ. الـMP3 مش هينفع للفيديو ده.");
+    document.querySelector("[name=section][value=facebook]").checked = true; showSection();
+    if (blob) { if (format === "mp3") $("save-mp3").click(); else { $("save-video").click(); put("saving", "الفيديو نزل في التنزيلات."); } }
+    if (!blob) put("saving", "فيسبوك مسمحش أسلّمك الملف جاهز. «نزّل MP4» هيفتحه في صفحة، ومنها كليك يمين وحفظ. الـMP3 مش هينفع للفيديو ده.");
     return;
   }
   if (data.hawy === "missing") missing++;
@@ -595,7 +628,7 @@ function saveNow() {
 }
 $("save-video").onclick = () => {
   download(film.url, folderName("فيديو الحاوي") + ".mp4");
-  if (film.blob) $("save-video").textContent = "الفيديو نزل ✓";
+  if (film.blob) $("save-video").textContent = "الـMP4 نزل ✓";
 };
 $("save-mp3").onclick = async () => {
   const from = film, button = $("save-mp3");
@@ -629,31 +662,56 @@ $("big-save").onclick = () => saveOne(at);
 $("viewer").onkeydown = event => { if (event.key === "ArrowLeft") view(at + 1); if (event.key === "ArrowRight") view(at - 1); };
 
 /* ---------- the button and the link ---------- */
-fetch("button.js?v=3").then(r => r.ok ? r.text() : Promise.reject()).then(code => {
+fetch("button.js?v=4").then(r => r.ok ? r.text() : Promise.reject()).then(code => {
   $("drag").href = "javascript:" + encodeURIComponent(code);
 }).catch(() => { $("drag-note").textContent = "الزرار محملش. اعمل تحديث للصفحة."; });
 $("drag").onclick = event => { event.preventDefault(); $("drag-note").textContent = "متدوسش عليه هنا: اسحبه بالماوس وسيبه على شريط المفضلة فوق. لو الشريط مش ظاهر، دوس Ctrl + Shift + B."; };
 if (matchMedia("(pointer: coarse) and (hover: none)").matches) $("drag-note").textContent = "الزرار ده محتاج متصفح كمبيوتر. افتح الصفحة من الكمبيوتر، أو شوف الأسئلة تحت.";
 const isYoutube = text => /^(https?:\/\/)?([\w-]+\.)*(youtube\.com|youtu\.be)\//i.test(text.trim());
 const isFacebook = text => /^(https?:\/\/)?([\w-]+\.)*(facebook\.com|fb\.com|fb\.watch|fb\.me)\//i.test(text.trim());
-function youtube() {
-  const a = document.createElement("a");
-  a.href = "el-hawy.zip?v=3"; a.download = "el-hawy.zip"; a.textContent = "نسخة الكمبيوتر";
-  $("link-note").replaceChildren("يوتيوب مش بيسمح لأي موقع ياخد الفيديو من المتصفح. نزّله، فيديو أو MP3، من ", a, ".");
+const isVideo = text => isYoutube(text) || isFacebook(text) && /fb\.watch\/|\/(videos|reel|share\/[vr])\/|\/watch\/?(\?|$)/i.test(text);
+const section = () => document.querySelector("[name=section]:checked").value;
+const SECTIONS = {
+  photos: ["حط رابط ألبوم أو بوست من فيسبوك وافتحه، ودوس «الحاوي» هناك. الصور تنزل لوحدها بالترتيب.", "https://www.facebook.com/..."],
+  youtube: ["حط رابط أي فيديو يوتيوب، وخده فيديو MP4 أو صوت MP3. يوتيوب مش بيسمح للمواقع تاخد الفيديو من المتصفح، فالقسم ده بيشتغل من نسخة الكمبيوتر.", ""],
+  facebook: ["اختار MP4 أو MP3، وحط رابط الفيديو أو الريل وافتحه، ودوس «الحاوي» هناك. الملف ينزل لوحده.", "https://www.facebook.com/.../videos/..."],
+};
+function showSection() {
+  const now = section(), youtube = now === "youtube";
+  [$("say").textContent, $("url").placeholder] = SECTIONS[now];
+  $("format").hidden = now !== "facebook";
+  $("once").hidden = $("form").hidden = $("private").hidden = youtube; $("desktop").hidden = !youtube;
+}
+// a link pasted under the wrong heading moves to the right one
+function sectionFor(text) {
+  if (isYoutube(text)) return "youtube";
+  if (isVideo(text)) return "facebook";
+  return isFacebook(text) && /[?&](set|fbid)=|\/photos?\//.test(text) ? "photos" : section();
 }
 function checkLink() {
   const text = $("url").value.trim(), good = isFacebook(text);
   document.body.classList.toggle("ready", good);
-  if (isYoutube(text)) return youtube();
+  document.querySelector(`[name=section][value=${sectionFor(text)}]`).checked = true;
+  showSection();
+  if (isYoutube(text)) { $("url").value = ""; $("link-note").textContent = "ده رابط يوتيوب، حطه في نسخة الكمبيوتر."; return; }
   $("link-note").textContent = !text || good ? "" : text.length > 11 ? "ده مش شكل رابط فيسبوك." : "";
 }
 $("url").oninput = checkLink;
+document.querySelectorAll("[name=section]").forEach(radio => radio.onchange = () => {
+  // choosing another heading starts over, unless the link fits there too
+  if (sectionFor($("url").value) !== section()) $("url").value = "";
+  checkLink();
+});
+// the photos and videos arrive in a new tab, which needs to know the choice
+document.querySelectorAll("[name=format]").forEach(radio => radio.onchange = () => { try { localStorage.setItem("hawy-format", radio.value); } catch {} });
+const format = (() => { try { return localStorage.getItem("hawy-format") === "mp3" ? "mp3" : "mp4"; } catch { return "mp4"; } })();
+document.querySelector(`[name=format][value=${format}]`).checked = true;
+showSection();
 $("paste").hidden = !navigator.clipboard?.readText;
 $("paste").onclick = async () => { try { $("url").value = (await navigator.clipboard.readText()).trim(); checkLink(); } catch { $("url").focus(); } };
 $("form").onsubmit = event => {
   event.preventDefault();
   const text = $("url").value.trim();
-  if (isYoutube(text)) return youtube();
   if (!isFacebook(text)) { $("link-note").textContent = "ده مش شكل رابط فيسبوك."; return; }
   window.open(text.replace(/^(https?:\/\/)?/i, "https://").replace(/^https:\/\/(m|mbasic|touch)\.facebook/i, "https://www.facebook"), "_blank", "noopener");
   $("link-note").textContent = "الرابط اتفتح في صفحة جديدة. دوس هناك على «الحاوي» من شريط المفضلة.";
