@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>تنزيل الصور من الحاوي</title>
-<meta name="description" content="أداة أونلاين مجانية تطلّع صور أي ألبوم أو بوست على فيسبوك بالترتيب، وتنزّلها صورة صورة أو كلها مرة واحدة.">
+<meta name="description" content="أداة أونلاين مجانية تنزّل صور ألبومات وبوستات فيسبوك بالترتيب، وفيديوهاته، والصوت MP3.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://www.elhawyai.com/photos/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.elhawyai.com/photos/">
 <meta property="og:title" content="تنزيل الصور من الحاوي">
-<meta property="og:description" content="نزّل صور أي ألبوم أو بوست على فيسبوك بالترتيب.">
+<meta property="og:description" content="نزّل صور فيسبوك بالترتيب، وفيديوهاته، والصوت MP3.">
 <meta property="og:image" content="https://www.elhawyai.com/photos/assets/share.jpg?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a81d2a'/%3E%3Cpath d='M9 13h14l-2 13H11z' fill='%2314224a'/%3E%3Cellipse cx='16' cy='13' rx='11' ry='3' fill='%23f2b233'/%3E%3C/svg%3E">
@@ -178,6 +178,9 @@
   #big { width: 100%; height: 100%; object-fit: contain; padding-inline: 16px; }
   #where { font: 400 26px/1 Rakkas, serif; }
 
+  #film { display: grid; gap: 18px; justify-items: center; } #film[hidden] { display: none; }
+  #video { width: 100%; max-height: 66vh; background: #000; border: 7px solid var(--cream, #fbf0d9); border-radius: 10px; }
+  #link-note a { color: inherit; }
   .bar-demo b { flex: none; }
   .steps .bar-demo { margin-top: 12px; }
   .bar-demo { background: #e8eaee; color: #30343c; border-radius: 10px; padding: 8px 12px; display: flex; gap: 10px; align-items: center; font-size: 14px; direction: ltr; }
@@ -207,17 +210,17 @@
   <div class="wrap show">
     <div>
       <h1>تنزيل الصور من الحاوي</h1>
-      <p class="say">صور أي ألبوم أو بوست على فيسبوك تطلعلك هنا بالترتيب. أونلاين، من غير تنزيل برامج.</p>
+      <p class="say">صور الألبومات والبوستات من فيسبوك بالترتيب، والفيديوهات كمان. ولو عايز الصوت بس، حوّله MP3. كله أونلاين، من غير تنزيل برامج.</p>
       <div class="once">
         <a class="button main" id="drag" href="#help">الحاوي</a>
         <p id="drag-note">أول مرة بس: اسحب الزرار ده لشريط المفضلة فوق.</p>
       </div>
       <form class="ask" id="form">
         <div class="field">
-          <input type="text" id="url" inputmode="url" aria-label="رابط الألبوم أو البوست" aria-describedby="link-note" autocomplete="off" required placeholder="https://www.facebook.com/...">
+          <input type="text" id="url" inputmode="url" aria-label="رابط الألبوم أو البوست أو الفيديو" aria-describedby="link-note" autocomplete="off" required placeholder="https://www.facebook.com/...">
           <button type="button" id="paste" hidden>الصق</button>
         </div>
-        <button class="main" id="go">افتح الألبوم</button>
+        <button class="main" id="go">افتح الرابط</button>
       </form>
       <p id="link-note" role="status"></p>
       <p class="small">الصور بتيجي من متصفحك لمتصفحك. لا حسابك ولا صورك بيعدّوا على سيرفر.</p>
@@ -264,6 +267,13 @@
       <div id="trouble" hidden><p id="problem" role="alert"></p></div>
       <p id="saving" role="status" hidden></p>
     </div>
+    <div id="film" hidden>
+      <video id="video" controls playsinline></video>
+      <div class="actions">
+        <button type="button" id="save-video" class="main">نزّل الفيديو</button>
+        <button type="button" id="save-mp3">نزّل الصوت MP3</button>
+      </div>
+    </div>
     <ol id="grid"></ol>
   </div>
 </main>
@@ -279,21 +289,22 @@
       </li>
       <li>
         <svg class="star" viewBox="0 0 80 80" aria-hidden="true"><path d="M16 16H64V64H16Z" fill="#1b7a74"/><path d="M16 16H64V64H16Z" fill="#1b7a74" transform="rotate(45 40 40)"/><text x="40" y="53">2</text></svg>
-        <div><h3>افتح الألبوم أو البوست</h3><p>حط الرابط فوق ودوس «افتح الألبوم»، أو افتحه من فيسبوك عادي وإنت مسجّل دخولك. البوست افتحه لوحده بالدوس على تاريخه.</p></div>
+        <div><h3>افتح الألبوم أو البوست أو الفيديو</h3><p>حط الرابط فوق ودوس «افتح الرابط»، أو افتحه من فيسبوك عادي وإنت مسجّل دخولك. البوست أو الفيديو افتحه لوحده بالدوس على تاريخه.</p></div>
       </li>
       <li>
         <svg class="star" viewBox="0 0 80 80" aria-hidden="true"><path d="M16 16H64V64H16Z" fill="#14224a"/><path d="M16 16H64V64H16Z" fill="#14224a" transform="rotate(45 40 40)"/><text x="40" y="53">3</text></svg>
-        <div><h3>دوس «الحاوي» من شريط المفضلة</h3><p>وإنت واقف على الألبوم. هتفتحلك الصفحة دي والصور تطلع من البرنيطة واحدة واحدة. سيب صفحة فيسبوك مفتوحة لحد ما يخلصوا.</p></div>
+        <div><h3>دوس «الحاوي» من شريط المفضلة</h3><p>وإنت واقف عليه. هتفتحلك الصفحة دي والصور تطلع من البرنيطة واحدة واحدة، أو الفيديو يشتغل قدامك. سيب صفحة فيسبوك مفتوحة لحد ما يخلص.</p></div>
       </li>
       <li>
         <svg class="star" viewBox="0 0 80 80" aria-hidden="true"><path d="M16 16H64V64H16Z" fill="#a81d2a"/><path d="M16 16H64V64H16Z" fill="#a81d2a" transform="rotate(45 40 40)"/><text x="40" y="53">4</text></svg>
-        <div><h3>نزّل اللي يعجبك</h3><p>صورة صورة من تحت كل صورة، أو كلهم بالترتيب، أو في ملف ZIP واحد.</p></div>
+        <div><h3>استلم الملفات</h3><ul><li>الصور: أول ما تخلص بتنزل لوحدها بالترتيب في ملف ZIP. ولو عايز صورة لوحدها، زرارها تحتها.</li><li>الفيديو: زي ما هو، أو الصوت بس MP3.</li></ul></div>
       </li>
     </ol>
     <div class="asks">
       <details><summary>ليه محتاجة زرار في المتصفح؟</summary><p>فيسبوك بيدّي أي موقع من برّه أول 8 صور بس، والباقي لازم تسجيل دخول. الزرار بيشتغل جوه متصفحك وإنت مسجّل، فبيشوف الألبوم كامل من غير ما تدّي حسابك لحد.</p></details>
-      <details><summary>الزرار بيقرا إيه من حسابي؟</summary><p>صور الألبوم أو البوست اللي إنت فاتحه وقت ما تدوس عليه، وبيبعتها للصفحة دي في متصفحك بس. مبيشتغلش غير لما تدوس.</p></details>
-      <details><summary>ينفع من الفون؟</summary><p>الزرار ده لمتصفح الكمبيوتر. للفون فيه <a href="el-hawy.zip" download>نسخة بتنزل على الكمبيوتر</a> وبتفتحها على الفون بكود QR.</p></details>
+      <details><summary>الزرار بيقرا إيه من حسابي؟</summary><p>صور أو فيديو الصفحة اللي إنت فاتحها وقت ما تدوس عليه، وبيبعتها للصفحة دي في متصفحك بس. مبيشتغلش غير لما تدوس.</p></details>
+      <details><summary>ويوتيوب؟</summary><p>يوتيوب مش بيسمح لأي موقع ياخد الفيديو من المتصفح. فيديوهاته، والـMP3 منها، بتنزل من <a href="el-hawy.zip?v=3" download="el-hawy.zip">نسخة الكمبيوتر</a>. نزّل فيديوهاتك، أو اللي صاحبها سامح بتنزيلها.</p></details>
+      <details><summary>ينفع من الفون؟</summary><p>الزرار ده لمتصفح الكمبيوتر. للفون فيه <a href="el-hawy.zip?v=3" download="el-hawy.zip">نسخة بتنزل على الكمبيوتر</a> وبتفتحها على الفون بكود QR.</p></details>
       <details><summary>وقفت في النص، أعمل إيه؟</summary><p>ارجع لصفحة الألبوم ودوس «الحاوي» تاني. لو فيسبوك قال إنك محظور مؤقتًا، استنى كام ساعة وابدأ بألبوم صغير.</p></details>
       <details><summary>أنزّل صور أي حد؟</summary><p>نزّل صورك، أو صور صاحبها موافق. الصور ملك أصحابها حتى لو الألبوم عام.</p></details>
     </div>
@@ -410,9 +421,10 @@ const PROBLEMS = {
   blocked: "فيسبوك وقّف عرض الصور مؤقتًا. استنى كام ساعة وابدأ بألبوم صغير.",
   empty: "ملقيتش صور. افتح الألبوم أو البوست نفسه، ولو برضه مطلعش حاجة يبقى فيسبوك غيّر شكل صفحاته.",
   network: "الاتصال بفيسبوك وقف. ارجع لصفحة الألبوم ودوس «الحاوي» تاني.",
+  novideo: "ملقيتش ملف الفيديو. ممكن يكون لايف شغّال، أو خاص، أو محتاج تسجّل دخولك في صفحة فيسبوك.",
   lost: "صفحة فيسبوك اتقفلت أو اتغيّرت. افتح الألبوم ودوس «الحاوي» تاني.",
 };
-let photos = [], missing = 0, busy = false, saving = false, album = "", at = 0;
+let photos = [], film = null, missing = 0, busy = false, saving = false, album = "", at = 0;
 const word = n => n === 1 ? "صورة واحدة" : n === 2 ? "صورتين" : n % 100 >= 3 && n % 100 <= 10 ? `${n} صور` : `${n} صورة`;
 const put = (id, text) => { $(id).textContent = text; $(id).hidden = !text; };
 const wait = ms => new Promise(next => setTimeout(next, ms));
@@ -420,10 +432,12 @@ const trouble = text => { $("problem").textContent = text; $("trouble").hidden =
 
 function start(title) {
   for (const photo of photos) if (photo.blob) URL.revokeObjectURL(photo.url);
-  photos = []; missing = 0; busy = true; album = title;
+  if (film?.blob) URL.revokeObjectURL(film.url);
+  photos = []; film = null; missing = 0; busy = true;
+  $("video").pause(); $("video").removeAttribute("src"); $("film").hidden = true; album = title;
   $("grid").replaceChildren(); $("title").textContent = title; put("saving", ""); trouble("");
   $("result").hidden = false; $("all").hidden = $("zip").hidden = true; $("stop").hidden = false;
-  $("count").textContent = "الحاوي بيفتح الألبوم…";
+  $("count").textContent = "الحاوي بيفتح الرابط…";
   document.body.classList.add("busy", "running"); document.body.classList.remove("sad");
   bulbs.forEach(b => b.classList.remove("on"));
 }
@@ -432,11 +446,11 @@ function finish(problem) {
   busy = false;
   document.body.classList.remove("running");
   document.body.classList.toggle("sad", !!problem);
-  $("count").textContent = photos.length ? word(photos.length) : "مفيش صور";
+  $("count").textContent = film ? "الفيديو جاهز" : photos.length ? word(photos.length) : isFilm ? "مفيش فيديو" : "مفيش صور";
   $("stop").hidden = true; $("all").hidden = $("zip").hidden = !photos.length;
   bulbs.forEach(b => b.classList.add("on"));
   trouble(problem || (missing ? `فيسبوك مدّانيش ${word(missing)} من الألبوم.` : ""));
-  if (!problem && photos.length) setTimeout(() => burst(innerWidth / 2, innerHeight / 2, 60), 900);
+  if (!problem && (photos.length || film)) setTimeout(() => burst(innerWidth / 2, innerHeight / 2, 60), 900);
 }
 const TYPES = { "image/png": "png", "image/webp": "webp", "image/gif": "gif" };
 function addPhoto({ blob, url, name, n }) {
@@ -455,20 +469,42 @@ function addPhoto({ blob, url, name, n }) {
 }
 
 /* ---------- the Facebook tab ---------- */
-let facebook = null, origin = "", pending = 0;
+let facebook = null, origin = "", pending = 0, isFilm = false;
+const isMedia = url => /^https:\/\/[\w.-]+\.fbcdn\.net\//.test(url);
+const LABELS = { "save-video": "نزّل الفيديو", "save-mp3": "نزّل الصوت MP3" };
 const ask = what => { pending = Date.now(); facebook.postMessage({ hawy: what }, origin || "*"); };
 addEventListener("message", async event => {
   if (!facebook || event.source !== facebook || !/^https:\/\/(www|web)\.facebook\.com$/.test(event.origin)) return;
   const data = event.data || {}, first = !origin;
   pending = 0;
-  if (data.hawy === "album" && first) { origin = event.origin; start(String(data.title || "").slice(0, 200)); return ask("next"); }
+  if (data.hawy === "album" && first) { origin = event.origin; start(String(data.title || "").slice(0, 200)); isFilm = !!data.video; return ask("next"); }
   if (data.hawy === "end") {
     if (first) { origin = event.origin; start(""); }
-    return finish(data.reason ? PROBLEMS[data.reason] || PROBLEMS.network : photos.length ? "" : PROBLEMS.empty);
+    if (!busy) return;
+    finish(data.reason ? PROBLEMS[data.reason] || PROBLEMS.network : photos.length ? "" : PROBLEMS.empty);
+    if (!data.reason && photos.length) saveNow();
+    return;
   }
   if (!busy) return;
+  if (data.hawy === "progress") {
+    pending = Date.now();
+    const mb = n => (n / 1048576).toFixed(n < 10485760 ? 1 : 0), size = Number(data.size) || 0, total = Number(data.total) || 0;
+    $("count").textContent = total ? `الفيديو بييجي: ${Math.min(99, Math.floor(size / total * 100))}%` : `الفيديو بييجي: ${mb(size)} ميجا`;
+    bulbs.forEach((b, k) => b.classList.toggle("on", total > 0 && (k * 11) % bulbs.length < size / total * bulbs.length));
+    return;
+  }
+  if (data.hawy === "video") {
+    const blob = data.blob instanceof Blob ? data.blob : null;
+    if (!blob && !isMedia(data.url)) return finish(PROBLEMS.novideo);
+    film = { blob, url: blob ? URL.createObjectURL(blob) : data.url, name: String(data.name).replace(/[^\w-]/g, "") };
+    $("video").src = film.url; $("film").hidden = false; $("save-mp3").hidden = !blob;
+    for (const id of ["save-video", "save-mp3"]) $(id).textContent = LABELS[id];
+    finish("");
+    if (!blob) put("saving", "فيسبوك مسمحش أسلّمك الملف جاهز. «نزّل الفيديو» هيفتحه في صفحة، ومنها كليك يمين وحفظ. الـMP3 مش هينفع للفيديو ده.");
+    return;
+  }
   if (data.hawy === "missing") missing++;
-  if (data.hawy === "photo" && (data.blob instanceof Blob || /^https:\/\/[\w.-]+\.fbcdn\.net\//.test(data.url)))
+  if (data.hawy === "photo" && (data.blob instanceof Blob || isMedia(data.url)))
     addPhoto({ blob: data.blob instanceof Blob ? data.blob : null, url: data.url, name: String(data.name).replace(/[^\w-]/g, ""), n: Number(data.n) });
   // an unhurried pace, so Facebook does not take it for an attack
   await wait(900 + Math.random() * 900);
@@ -478,7 +514,7 @@ if (location.hash === "#go") {
   facebook = window.opener;
   history.replaceState(null, "", location.pathname);
   if (facebook) {
-    $("result").hidden = false; document.body.classList.add("busy", "running"); $("count").textContent = "الحاوي بيفتح الألبوم…";
+    $("result").hidden = false; document.body.classList.add("busy", "running"); $("count").textContent = "الحاوي بيفتح الرابط…";
     // the reply may take a while; an unanswered hello means the other tab is gone
     ask("hello");
   } else { $("result").hidden = false; busy = true; finish(PROBLEMS.lost); }
@@ -487,7 +523,7 @@ setInterval(() => {
   if (!facebook || !pending) return;
   if (facebook.closed || Date.now() - pending > 60000) { pending = 0; busy = true; finish(PROBLEMS.lost); }
 }, 2000);
-$("stop").onclick = () => { finish(""); trouble(photos.length ? "وقّفت الحاوي. الصور اللي طلعت تقدر تنزّلها." : "وقّفت الحاوي."); };
+$("stop").onclick = () => { finish(""); if (facebook && !facebook.closed) facebook.postMessage({ hawy: "stop" }, origin || "*"); pending = 0; trouble(photos.length ? "وقّفت الحاوي. الصور اللي طلعت تقدر تنزّلها." : "وقّفت الحاوي."); };
 
 /* ---------- saving ---------- */
 const markDone = i => { const b = $("grid").children[i]?.querySelector(".save"); if (b) { b.classList.add("done"); b.textContent = "نزلت ✓"; } };
@@ -497,7 +533,7 @@ function download(url, name) {
   document.body.append(a); a.click(); a.remove();
 }
 function saveOne(i) { download(photos[i].url, photos[i].name); markDone(i); }
-const folderName = () => (album.replace(/[\\/:*?"<>|\u0000-\u001f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 60).replace(/[. ]+$/, "") || "صور الحاوي");
+const folderName = (none = "صور الحاوي") => (album.replace(/[\\/:*?"<>|\u0000-\u001f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 60).replace(/[. ]+$/, "") || none);
 const ready = () => photos.map((p, i) => ({ ...p, i })).filter(p => p.blob);
 const leftOut = list => list.length < photos.length ? ` ${word(photos.length - list.length)} لازم تنزّلها بإيدك من زرارها.` : "";
 $("all").onclick = async () => {
@@ -545,9 +581,38 @@ $("zip").onclick = async () => {
   try {
     const url = URL.createObjectURL(await zip(list));
     download(url, folderName() + ".zip"); setTimeout(() => URL.revokeObjectURL(url), 60000);
-    list.forEach(p => markDone(p.i)); put("saving", "ملف ZIP نزل في التنزيلات." + leftOut(list));
+    list.forEach(p => markDone(p.i)); put("saving", "الصور نزلت بالترتيب في ملف ZIP في التنزيلات. فك الضغط تلاقيها مترقّمة." + leftOut(list));
   } catch { put("saving", "معرفتش أجهّز الملف. نزّل الكل من الزرار التاني."); }
   $("zip").disabled = false;
+};
+
+// A complete album downloads by itself, as one file: without a click, browsers
+// block a page that starts many downloads.
+function saveNow() {
+  if (!ready().length) put("saving", "فيسبوك مسمحش أنزّلهم لوحدي. نزّل كل صورة من زرارها.");
+  else if (photos.length === 1) { saveOne(0); put("saving", "الصورة نزلت في التنزيلات."); }
+  else $("zip").click();
+}
+$("save-video").onclick = () => {
+  download(film.url, folderName("فيديو الحاوي") + ".mp4");
+  if (film.blob) $("save-video").textContent = "الفيديو نزل ✓";
+};
+$("save-mp3").onclick = async () => {
+  const from = film, button = $("save-mp3");
+  button.disabled = true; put("saving", "بحوّل الصوت MP3…");
+  try {
+    // the converter is only fetched when someone wants it, and runs in this browser
+    const { toMp3 } = await import("./assets/mp3.js?v=1");
+    const mp3 = await toMp3(from.blob, part => { if (film === from) put("saving", `بحوّل الصوت MP3: ${Math.floor(part * 100)}%`); });
+    if (film === from) {
+      const url = URL.createObjectURL(mp3);
+      download(url, folderName("صوت الحاوي") + ".mp3"); setTimeout(() => URL.revokeObjectURL(url), 60000);
+      button.textContent = "الـMP3 نزل ✓"; put("saving", "ملف MP3 نزل في التنزيلات."); burst(...middle(button), 44);
+    }
+  } catch (problem) {
+    if (film === from) put("saving", problem?.message === "silent" ? "الفيديو ده من غير صوت." : "المتصفح ده معرفش يحوّل الصوت. جرّب من Chrome أو Edge محدّث.");
+  }
+  button.disabled = false;
 };
 
 /* ---------- one photo, large ---------- */
@@ -564,15 +629,22 @@ $("big-save").onclick = () => saveOne(at);
 $("viewer").onkeydown = event => { if (event.key === "ArrowLeft") view(at + 1); if (event.key === "ArrowRight") view(at - 1); };
 
 /* ---------- the button and the link ---------- */
-fetch("button.js?v=1").then(r => r.ok ? r.text() : Promise.reject()).then(code => {
+fetch("button.js?v=3").then(r => r.ok ? r.text() : Promise.reject()).then(code => {
   $("drag").href = "javascript:" + encodeURIComponent(code);
 }).catch(() => { $("drag-note").textContent = "الزرار محملش. اعمل تحديث للصفحة."; });
 $("drag").onclick = event => { event.preventDefault(); $("drag-note").textContent = "متدوسش عليه هنا: اسحبه بالماوس وسيبه على شريط المفضلة فوق. لو الشريط مش ظاهر، دوس Ctrl + Shift + B."; };
 if (matchMedia("(pointer: coarse) and (hover: none)").matches) $("drag-note").textContent = "الزرار ده محتاج متصفح كمبيوتر. افتح الصفحة من الكمبيوتر، أو شوف الأسئلة تحت.";
+const isYoutube = text => /^(https?:\/\/)?([\w-]+\.)*(youtube\.com|youtu\.be)\//i.test(text.trim());
 const isFacebook = text => /^(https?:\/\/)?([\w-]+\.)*(facebook\.com|fb\.com|fb\.watch|fb\.me)\//i.test(text.trim());
+function youtube() {
+  const a = document.createElement("a");
+  a.href = "el-hawy.zip?v=3"; a.download = "el-hawy.zip"; a.textContent = "نسخة الكمبيوتر";
+  $("link-note").replaceChildren("يوتيوب مش بيسمح لأي موقع ياخد الفيديو من المتصفح. نزّله، فيديو أو MP3، من ", a, ".");
+}
 function checkLink() {
   const text = $("url").value.trim(), good = isFacebook(text);
   document.body.classList.toggle("ready", good);
+  if (isYoutube(text)) return youtube();
   $("link-note").textContent = !text || good ? "" : text.length > 11 ? "ده مش شكل رابط فيسبوك." : "";
 }
 $("url").oninput = checkLink;
@@ -581,9 +653,10 @@ $("paste").onclick = async () => { try { $("url").value = (await navigator.clipb
 $("form").onsubmit = event => {
   event.preventDefault();
   const text = $("url").value.trim();
+  if (isYoutube(text)) return youtube();
   if (!isFacebook(text)) { $("link-note").textContent = "ده مش شكل رابط فيسبوك."; return; }
   window.open(text.replace(/^(https?:\/\/)?/i, "https://").replace(/^https:\/\/(m|mbasic|touch)\.facebook/i, "https://www.facebook"), "_blank", "noopener");
-  $("link-note").textContent = "الألبوم اتفتح في صفحة جديدة. دوس هناك على «الحاوي» من شريط المفضلة.";
+  $("link-note").textContent = "الرابط اتفتح في صفحة جديدة. دوس هناك على «الحاوي» من شريط المفضلة.";
 };
 
 /* ---------- the demo ---------- */
