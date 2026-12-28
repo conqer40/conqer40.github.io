@@ -191,7 +191,6 @@
   #format legend { float: inline-start; padding: 0; margin-inline-end: 4px; font-weight: 600; }
   #format label { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; cursor: pointer; }
   #format input { width: 20px; height: 20px; accent-color: var(--ochre); }
-  #secret { margin-top: 14px; max-width: 340px; } #secret label { font-weight: 600; } #secret .field { margin-top: 6px; }
   #audio { width: min(100%, 560px); }
   .asks ol { margin: 0; padding-bottom: 16px; } .asks .once p { padding: 0; }
   #film { display: grid; gap: 18px; justify-items: center; } #film[hidden] { display: none; }
@@ -240,10 +239,6 @@
         </div>
         <button class="main" id="go">تنزيل</button>
       </form>
-      <div id="secret" hidden>
-        <label for="pass">كلمة سر قسم الصور</label>
-        <div class="field"><input type="password" id="pass" form="form" autocomplete="current-password"></div>
-      </div>
       <fieldset id="format" hidden>
         <legend>حوّله إلى</legend>
         <label><input type="radio" name="format" value="mp4" checked>MP4 (فيديو)</label>
@@ -325,8 +320,7 @@
       </li>
     </ol>
     <div class="asks">
-      <details><summary>ليه قسم الصور بيطلب كلمة سر؟</summary><p>فيسبوك مبيعرضش الألبوم كامل غير لحد مسجّل دخوله، فالسيرفر بيفتحه بحساب خاص بالحاوي. كلمة السر بتحمي الحساب ده، وبتكتبها مرة واحدة بس على كل جهاز.</p></details>
-      <details id="other"><summary>عايز الصور من غير كلمة سر؟</summary><p>فيه طريقة تانية من متصفح الكمبيوتر، بحسابك إنت:</p>
+      <details id="other"><summary>الألبوم كبير أو مش عام، أعمل إيه؟</summary><p>التنزيل بالرابط بيشوف اللي أي حد غريب يشوفه. البوست العام بينزل كامل، لكن فيسبوك بيوقّف السيرفر بعد كام صورة من الألبوم الكبير، ومبيفتحلوش الخاص. ده كله ينزل من متصفح الكمبيوتر بحسابك إنت:</p>
         <ol><li>اسحب الزرار الأصفر ده لشريط المفضلة، مرة واحدة. لو الشريط مش ظاهر، دوس <kbd>Ctrl + Shift + B</kbd>.</li><li>افتح الألبوم في فيسبوك وإنت مسجّل دخولك، ودوس «الحاوي» من شريط المفضلة.</li></ol>
         <div class="once" id="once"><a class="button main" id="drag" href="#other">الحاوي</a><p id="drag-note">الصور بتيجي من متصفحك للصفحة دي على طول، من غير سيرفر.</p></div></details>
       <details><summary>الفيديو بينزل بجودة إيه؟</summary><p>يوتيوب لحد 1080p، وفيسبوك بأعلى جودة متاحة فيها الصوت. الفيديو الطويل بينزل بجودة أقل عشان حجمه ميعدّيش 190 ميجا.</p></details>
@@ -476,7 +470,7 @@ function finish(problem) {
   $("count").textContent = film ? film.sound ? "الصوت جاهز" : "الفيديو جاهز" : photos.length ? word(photos.length) : isFilm ? "مفيش فيديو" : "مفيش صور";
   $("stop").hidden = true; $("all").hidden = $("zip").hidden = !photos.length;
   bulbs.forEach(b => b.classList.add("on"));
-  trouble(problem || (missing ? `فيسبوك مدّانيش ${word(missing)} من الألبوم.` : ""));
+  trouble(problem || (missing ? `فيسبوك مأظهرش ${word(missing)} من الألبوم. غالبًا صاحبه مخبّيهم.` : ""));
   if (!problem && (photos.length || film)) setTimeout(() => burst(innerWidth / 2, innerHeight / 2, 60), 900);
 }
 const TYPES = { "image/png": "png", "image/webp": "webp", "image/gif": "gif" };
@@ -516,12 +510,12 @@ function showFilm({ blob, url, sound = false }) {
 /* ---------- a link, through the server ---------- */
 const SERVER = "https://hawy-photos-api-elhawyai.vercel.app/api/";
 const REFUSALS = {
-  login: "فيسبوك طلب تسجيل دخول. لو ده فيديو يبقى خاص، ولو صور يبقى الحساب اللي السيرفر بيفتح بيه الألبومات مش متوصّل دلوقتي.",
-  passcode: "قسم الصور بكلمة سر. اكتبها فوق تحت الرابط ودوس «تنزيل».",
+  login: "فيسبوك مبيعرضش ده لحد غريب، يبقى مش عام أو فيسبوك وقّف السيرفر شوية. لو عام جرّب بعد شوية، ولو خاص الحل في الأسئلة تحت.",
+  single: "ده رابط صورة واحدة ومفيهوش صاحبها. افتح الألبوم أو البوست نفسه وانسخ رابطه.",
   blocked: "فيسبوك وقّف السيرفر مؤقتًا من كتر الطلبات. جرّب بعد شوية.",
   robot: "يوتيوب رفض السيرفر المرة دي، وده بيحصل كتير. جرّب تاني بعد شوية، أو شوف الحل البديل في الأسئلة تحت.",
   refused: "يوتيوب رفض يسلّم الملف دلوقتي. جرّب تاني بعد شوية.",
-  empty: "ملقيتش صور في الرابط ده. اتأكد إنه رابط ألبوم أو بوست، وإن الحساب يقدر يشوفه.",
+  empty: "ملقيتش صور في الرابط ده. اتأكد إنه ألبوم أو بوست عام، مش خاص ولا بتاع جروب.",
   novideo: "ملقيتش ملف الفيديو. ممكن يكون لايف شغّال أو خاص.",
   unsupported: "الرابط ده مش ألبوم ولا بوست ولا فيديو. افتح الحاجة نفسها وانسخ رابطها.",
   private: "الفيديو ده خاص أو محدد بسن، ومبينزلش من غير حساب.",
@@ -537,7 +531,7 @@ async function reach(address, options) {
   if (!answer.ok) refuse((await answer.json().catch(() => ({}))).reason || "network");
   return answer;
 }
-const query = async (what, body) => (await reach(SERVER + what, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...body, pass: $("pass").value }) })).json();
+const query = async (what, body) => (await reach(SERVER + what, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })).json();
 async function read(answer, what) {
   const total = Number(answer.headers.get("content-length")) || 0, from = answer.body.getReader(), parts = [];
   let size = 0;
@@ -566,40 +560,47 @@ async function fromFacebook(found) {
     .catch(problem => { if (job.signal.aborted) throw problem; });
   return { blob: direct || await read(await reach(`${SERVER}file?u=${encodeURIComponent(found.file)}`), "الفيديو") };
 }
-async function everyPhoto({ set, first }) {
-  const seen = new Set(), again = async work => { try { return await work(); } catch (problem) { if (job.signal.aborted || problem.reason && problem.reason !== "network") throw problem; await wait(1500); return work(); } };
-  for (let id = first, n = 1; id && !seen.has(id); n++) {
+async function everyPhoto({ set, owner, ids, total, files = {} }) {
+  const seen = new Set(), queue = [...ids];
+  const again = async work => { try { return await work(); } catch (problem) { if (job.signal.aborted || problem.reason && problem.reason !== "network") throw problem; await wait(1500); return work(); } };
+  // the first ones come in a list; each later one is named by the one before it
+  for (let next = ""; ;) {
+    const id = queue.shift() || next;
+    if (!id || seen.has(id)) break;
     seen.add(id);
-    const { file, next } = await again(() => query("photo", { set, id }));
-    const blob = file && await again(async () => read(await reach(`${SERVER}file?u=${encodeURIComponent(file)}`))).catch(problem => { if (job.signal.aborted) throw problem; });
+    const found = files[id] && (queue.length || seen.size >= total) ? { file: files[id], belongs: true } : await again(() => query("photo", { set, owner, id }));
+    if (!found.belongs) break;
+    const blob = found.file && await again(async () => read(await reach(`${SERVER}file?u=${encodeURIComponent(found.file)}`))).catch(problem => { if (job.signal.aborted) throw problem; });
     if (job.signal.aborted) return;
+    const n = photos.length + missing + 1;
     if (blob) addPhoto({ blob, name: `${String(n).padStart(4, "0")}_${id}`, n }); else missing++;
-    id = next;
+    if (total > photos.length) $("count").textContent = `طلع ${photos.length} من ${total}`;
+    next = found.next;
     // an unhurried pace, so Facebook does not take it for an attack
-    if (id) await wait(700 + Math.random() * 700);
+    if (!files[id]) await wait(500 + Math.random() * 500);
   }
+  missing = Math.max(missing, total - photos.length);
 }
 async function run(link) {
-  const mine = job = new AbortController();
+  const mine = job = new AbortController(); let expected = 0;
   facebook = null; pending = 0; start(""); isFilm = section() !== "photos";
   $("result").scrollIntoView({ block: "nearest" });
   try {
     if (isYoutube(link)) { const got = await fromYoutube(link); if (!mine.signal.aborted) showFilm(got); return; }
     const found = await query("open", { url: link });
-    setTitle(found.title); isFilm = found.kind === "video";
-    if ($("pass").value) localStorage.setItem("hawy-pass", $("pass").value);
+    setTitle(found.title); expected = found.total || 0; isFilm = found.kind === "video";
     if (isFilm) { const got = await fromFacebook(found); if (!mine.signal.aborted) showFilm(got); return; }
-    $("secret").hidden = true;
     await everyPhoto(found);
     if (mine.signal.aborted) return;
-    finish(photos.length ? "" : REFUSALS.empty);
+    finish(!photos.length ? REFUSALS.empty : found.small ? "فيسبوك ادّاني نسخة أصغر من الصورة دي. جرّب بعد شوية للحجم الكامل." : "");
     if (photos.length) saveNow();
   } catch (problem) {
     if (mine.signal.aborted) return;
-    finish(REFUSALS[problem.reason === "blocked" && isYoutube(link) ? "robot" : problem.reason] || REFUSALS.network);
+    if (photos.length && expected > photos.length) { finish(`فيسبوك وقّف السيرفر بعد ${word(photos.length)} من ${expected}. الألبوم الكبير كامل نزّله بالطريقة اللي في الأسئلة تحت.`); $("other").open = true; }
+    else finish(REFUSALS[problem.reason === "blocked" && isYoutube(link) ? "robot" : problem.reason] || REFUSALS.network);
     if (problem.reason === "blocked" && isYoutube(link)) $("robot").open = true;
-    if (problem.reason === "passcode") { localStorage.removeItem("hawy-pass"); $("secret").hidden = false; $("pass").value = ""; $("pass").focus(); }
-    if (problem.reason === "login" && !isFilm) $("other").open = true;
+    if (problem.reason === "login" && !isFilm && !photos.length) $("other").open = true;
+    if (photos.length) saveNow();
   } finally { if (job === mine) job = null; }
 }
 
@@ -770,7 +771,7 @@ const isFacebook = text => /^(https?:\/\/)?([\w-]+\.)*(facebook\.com|fb\.com|fb\
 const isVideo = text => isYoutube(text) || isFacebook(text) && /fb\.watch\/|\/(videos|reel|share\/[vr])\/|\/watch\/?(\?|$)/i.test(text);
 const section = () => document.querySelector("[name=section]:checked").value;
 const SECTIONS = {
-  photos: ["حط رابط الألبوم أو البوست ودوس «تنزيل». الصور تنزل كلها بالترتيب.", "https://www.facebook.com/..."],
+  photos: ["حط رابط أي ألبوم أو بوست عام ودوس «تنزيل». الصور تنزل كلها بالترتيب.", "https://www.facebook.com/..."],
   youtube: ["حط رابط الفيديو، اختار فيديو ولا صوت، ودوس «تنزيل».", "https://www.youtube.com/watch?v=..."],
   facebook: ["حط رابط الفيديو أو الريل، اختار فيديو ولا صوت، ودوس «تنزيل».", "https://www.facebook.com/.../videos/..."],
 };
@@ -778,7 +779,6 @@ function showSection() {
   const now = section();
   [$("say").textContent, $("url").placeholder] = SECTIONS[now];
   $("format").hidden = now === "photos";
-  if (now !== "photos") $("secret").hidden = true;
 }
 // a link pasted under the wrong heading moves to the right one
 function sectionFor(text) {
@@ -820,7 +820,6 @@ const scenes = [["#2a9d95", "#14224a", "#f2b233"], ["#e4572e", "#7c1f1f", "#fbf0
 const picture = ([sky, land, sun], i) => "data:image/svg+xml," + encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="400" height="400"><rect width="200" height="200" fill="${sky}"/>
   <circle cx="${50 + i * 20}" cy="${58 + i % 3 * 12}" r="22" fill="${sun}"/><path d="M0 200V${150 - i * 6}L${50 + i * 8} ${90 + i * 5}L105 150L${150 - i * 4} ${104 - i * 3}L200 ${140 + i * 4}V200Z" fill="${land}"/></svg>`);
-$("pass").value = localStorage.getItem("hawy-pass") || "";
 $("try").onclick = async () => {
   if (busy) return;
   facebook = null;
