@@ -596,7 +596,7 @@ async function run(link) {
     if (photos.length) saveNow();
   } catch (problem) {
     if (mine.signal.aborted) return;
-    if (photos.length && expected > photos.length) { finish(`فيسبوك وقّف السيرفر بعد ${word(photos.length)} من ${expected}. الألبوم الكبير كامل نزّله بالطريقة اللي في الأسئلة تحت.`); $("other").open = true; }
+    if (expected > photos.length && problem.reason === "login") { finish(`${photos.length ? `فيسبوك وقّف السيرفر بعد ${word(photos.length)} من ${expected}.` : `الألبوم فيه ${word(expected)}، بس فيسبوك رافض يدّيها للسيرفر دلوقتي.`} نزّله كامل بالطريقة اللي في الأسئلة تحت.`); $("other").open = true; }
     else finish(REFUSALS[problem.reason === "blocked" && isYoutube(link) ? "robot" : problem.reason] || REFUSALS.network);
     if (problem.reason === "blocked" && isYoutube(link)) $("robot").open = true;
     if (problem.reason === "login" && !isFilm && !photos.length) $("other").open = true;
